@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.force-light, .force-light *)));
+
+@theme {
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-red: #C62832;
+  --color-brand-red-dark: #A51E27;
+  --color-charcoal: #202020;
+  --color-surface-light: #F3F3F3;
+  --color-surface-dark: #1B1B1D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bagPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06) translateY(-4px); }
+  75% { transform: scale(0.98) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes itemDrop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.75); }
+  65% { opacity: 1; transform: translateY(3px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Organic butterfly-like multi-axis floating (GPU transform-only, 60 FPS) */
+@keyframes mascotFloatY {
+  0% { transform: translate3d(0, 0px, 0); }
+  22% { transform: translate3d(0, -10px, 0); }
+  36% { transform: translate3d(0, -8px, 0); } /* gentle hovering pause */
+  62% { transform: translate3d(0, 7px, 0); }
+  80% { transform: translate3d(0, -4px, 0); }
+  100% { transform: translate3d(0, 0px, 0); }
+}
+
+@keyframes mascotDriftX {
+  0% { transform: translate3d(0px, 0, 0) rotate(-2.5deg); }
+  28% { transform: translate3d(-11px, 0, 0) rotate(3deg); }
+  54% { transform: translate3d(9px, 0, 0) rotate(-3.2deg); }
+  76% { transform: translate3d(-5px, 0, 0) rotate(2deg); }
+  100% { transform: translate3d(0px, 0, 0) rotate(-2.5deg); }
+}
+
+@keyframes mascotCalmFloat {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes mascotHappyBounce {
+  0% { transform: scale(1) translate3d(0, 0, 0) rotate(0deg); }
+  22% { transform: scale(1.14, 0.92) translate3d(0, -14px, 0) rotate(-6deg); }
+  48% { transform: scale(0.96, 1.08) translate3d(0, -6px, 0) rotate(6deg); }
+  72% { transform: scale(1.06, 0.98) translate3d(0, -9px, 0) rotate(-3deg); }
+  100% { transform: scale(1) translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes mascotPlayfulNudge {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  35% { transform: scale(1.09) translate3d(0, -8px, 0); }
+  70% { transform: scale(0.98) translate3d(0, -2px, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes mascotConfirmPop {
+  0% { opacity: 0; transform: translate3d(-50%, 6px, 0) scale(0.75); }
+  20% { opacity: 1; transform: translate3d(-50%, -4px, 0) scale(1.04); }
+  80% { opacity: 1; transform: translate3d(-50%, -10px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -18px, 0) scale(0.92); }
+}
+
+@keyframes flyToMascotBag {
+  0% {
+    opacity: 0.98;
+    transform: translate3d(var(--fly-from-x), var(--fly-from-y), 0) scale(1.05) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(var(--fly-mid-x), var(--fly-mid-y), 0) scale(1.15) rotate(-14deg);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translate3d(var(--fly-to-x), var(--fly-to-y), 0) scale(0.45) rotate(12deg);
+  }
+}
+
+.animate-bag-pop {
+  animation: bagPop 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-item-drop {
+  animation: itemDrop 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mascot-float-y {
+  animation: mascotFloatY 4.7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-drift-x {
+  animation: mascotDriftX 6.3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-calm-float {
+  animation: mascotCalmFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-happy-bounce {
+  animation: mascotHappyBounce 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mascot-playful-nudge {
+  animation: mascotPlayfulNudge 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mascot-confirm-pop {
+  animation: mascotConfirmPop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mascot-fly-particle {
+  animation: flyToMascotBag 440ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.mascot-paused,
+.mascot-paused * {
+  animation-play-state: paused !important;
+}
+
+.mascot-reduced-motion .mascot-float-y,
+.mascot-reduced-motion .mascot-drift-x,
+.mascot-reduced-motion .mascot-calm-float,
+.mascot-reduced-motion .mascot-happy-bounce,
+.mascot-reduced-motion .mascot-playful-nudge {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bag-pop,
+  .animate-item-drop,
+  .mascot-float-y,
+  .mascot-drift-x,
+  .mascot-calm-float,
+  .mascot-happy-bounce,
+  .mascot-playful-nudge,
+  .mascot-fly-particle {
+    animation: none !important;
+    transition: none !important;
+  }
+}

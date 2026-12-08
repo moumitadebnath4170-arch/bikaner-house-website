@@ -1,0 +1,72 @@
+{
+  "totalRows": 3805,
+  "totalPages": 61,
+  "validDiscounted": 2113,
+  "zeroDiscount": 1182,
+  "cleanSellable": 3281,
+  "flagCounts": {
+    "GST_EXCLUSIVE_SUSPECT": 1379,
+    "BARCODE_ONLY_NAME": 1,
+    "SALE_EXCEEDS_MRP": 502,
+    "EXTREME_DISCOUNT_GT_50": 19,
+    "NOT_FOR_SALE": 14,
+    "NEAR_DUPLICATE": 81,
+    "PDF_DIGIT_SHIFT_GLITCH": 6,
+    "ZERO_OR_MISSING_MRP": 1,
+    "ZERO_OR_MISSING_SALE": 7,
+    "GENERIC_PLACEHOLDER_NAME": 7,
+    "EXACT_DUPLICATE": 9
+  },
+  "nearDuplicateGroupCount": 40,
+  "exactDuplicateGroupCount": 2,
+  "categories": [
+    {
+      "name": "Personal Care",
+      "count": 1500
+    },
+    {
+      "name": "Biscuits, Cookies & Bakery",
+      "count": 453
+    },
+    {
+      "name": "Household Essentials",
+      "count": 387
+    },
+    {
+      "name": "Groceries, Staples & Cooking",
+      "count": 378
+    },
+    {
+      "name": "Chocolates & Confectionery",
+      "count": 374
+    },
+    {
+      "name": "Dairy & Frozen",
+      "count": 187
+    },
+    {
+      "name": "Breakfast, Dry Fruits & Nutrition",
+      "count": 177
+    },
+    {
+      "name": "Snacks, Namkeen & Sweets",
+      "count": 145
+    },
+    {
+      "name": "Juices & Cold Beverages",
+      "count": 108
+    },
+    {
+      "name": "Tea, Coffee & Health Drinks",
+      "count": 81
+    },
+    {
+      "name": "Flagged / Unidentified",
+      "count": 8
+    },
+    {
+      "name": "Stationery",
+      "count": 7
+    }
+  ]
+}
