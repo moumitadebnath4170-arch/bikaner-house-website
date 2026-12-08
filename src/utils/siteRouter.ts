@@ -71,9 +71,10 @@ export function parseSiteLocation(
     }
   }
 
-  // Strip GitHub Pages repo subpath prefix if deployed under /my-first-website/...
+  // Strip the GitHub Pages repository prefix when deployed under a project URL.
+  // Keep this in sync with the repository name: /bikaner-house-website/.
   const cleanedPath = effectivePath
-    .replace(/^\/my-first-website(?=\/|$)/i, '')
+    .replace(/^\/(?:my-first-website|bikaner-house-website)(?=\/|$)/i, '')
     .replace(/\/+$/, '') || '/';
 
   const lowerPath = cleanedPath.toLowerCase();
